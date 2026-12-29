@@ -115,4 +115,5 @@ Something wrong, or an idea? [Open an issue](../../issues). Torrent Link Relay i
 
 Copyright © 2026 Gergith. Torrent Link Relay is free software under the [GNU Affero General Public License, version 3](LICENSE). You can use, change and share it. If you share a changed version, or let people use one over a network, you have to offer them its source code under the same license.
 
-Versions up to 0.6.0 were released under the MIT license.
+- Versions up to 0.6.0 were released under the MIT license.
+- Versions from 0.7.0 onward are released under the AGPLv3 license.
