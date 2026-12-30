@@ -10,6 +10,9 @@
 
 </div>
 
+> [!IMPORTANT]
+> **Torrent Link Relay is NOT a torrent client. It CANNOT download torrents**, from magnet links or from .torrent files. It only passes them from one computer to another. You need a separate torrent app, such as qBittorrent, to do the downloading.
+
 Do your torrents run on a different computer from the one you browse on? Do you want to line up torrents while you're out, and have them start on your server when you get home?
 
 Torrent Link Relay connects two computers on your home network:
@@ -31,8 +34,6 @@ Away from home, the client keeps your links in a queue. Nothing reaches the serv
 - **One list on both computers.** See what arrived, open something again, or remove it from both.
 - **Private.** Links go straight from the client to the server, encrypted. There is no account and no cloud service.
 - **Windows, macOS and Linux**, in any combination, and [headless servers](docs/server.md).
-
-Torrent Link Relay only passes links on. It doesn't download torrents itself.
 
 ## Download
 
@@ -69,6 +70,9 @@ After that, Torrent Link Relay tells you about new versions and installs one whe
 Now click a magnet link on the client. Most browsers download a .torrent file instead of opening it. Open the downloaded file, or turn on *Send new .torrent files by itself* in the client's settings.
 
 ## Questions
+
+**Is this a torrent client? Can it download torrents?**
+No. It can't download anything from a magnet link or a .torrent file. It hands them to the torrent app on the server, and that app does the downloading. Without a torrent app, nothing downloads.
 
 **The client can't find the server.**
 Check that both are on the same network, that Torrent Link Relay is open on both, and that the server's firewall allows it. On the client you can also choose *Enter an IP address instead* and type the address shown under the code.
