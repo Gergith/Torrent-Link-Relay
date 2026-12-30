@@ -246,8 +246,8 @@ function todo() {
   }
   if (!system.autostart) {
     steps.push(el("div", { class: "row" },
-      el("div", { class: "grow" }, el("h2", {}, "Start when you log in"),
-        el("div", { class: "soft" }, sender ? "Waiting links are sent without opening the app first." : "Links can only arrive while Torrent Link Relay is running.")),
+      el("div", { class: "grow" }, el("h2", {}, "Start when the computer starts"),
+        el("div", { class: "soft" }, sender ? "Opens in the background once you log in, so waiting links are sent by themselves." : "Opens in the background once you log in, so links can always arrive.")),
       button("Turn on", () => setAutostart(true), "main")));
   }
   return steps.length ? el("section", {}, steps) : null;
@@ -330,7 +330,7 @@ function settings() {
       snap.open_with && system.os !== "macos" && appOptions(),
       !sender && setting("Save .torrent files to", snap.save_folder || "Not saved. Files are only passed to your torrent app.",
         snap.save_folder && button("Don't save", () => call("clear_folder")), button("Choose folder", () => call("pick_folder"))),
-      setting("Start when you log in", system.autostart ? "On" : "Off", button(system.autostart ? "Turn off" : "Turn on", () => setAutostart(!system.autostart))),
+      setting("Start when the computer starts", `${system.autostart ? "On. Opens" : "Off. When on, it opens"} in the background once you log in.`, button(system.autostart ? "Turn off" : "Turn on", () => setAutostart(!system.autostart))),
       setting("Notifications", system.notifications ? "Shown when links are opened, waiting or failed, unless you're looking at this window." : "Off",
         button(system.notifications ? "Turn off" : "Turn on", async () => { await call("set_notifications", { on: !system.notifications }); refreshSystem(); })),
       setting("Clear opened links", clearText(), clearChoice()),

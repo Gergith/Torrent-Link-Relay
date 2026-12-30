@@ -59,7 +59,7 @@ After that, Torrent Link Relay tells you about new versions and installs one whe
 1. **On the server**, choose *Server*, then press *Show code*.
 2. **On the client**, choose *Client*, pick the server and type the code.
 3. **On the client**, press *Make default*. Windows may open its settings so that you can choose Torrent Link Relay there.
-4. **On both**, turn on *Start when you log in*.
+4. **On both**, turn on *Start when the computer starts*. It opens in the background once you log in.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/pairing-dark.png">

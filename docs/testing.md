@@ -8,7 +8,7 @@ Torrent Link Relay is young, and it was written by Claude, an AI, with Gergith d
 
 ✅ means it worked. A dash means nobody has tried it that way yet.
 
-Last updated for version 0.7.0.
+Last updated for version 0.7.1.
 
 ## Systems
 

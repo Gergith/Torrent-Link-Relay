@@ -2,6 +2,10 @@
 
 What changed in each version of Torrent Link Relay, called Link Relay up to 0.6.0. The app shows this list too, under Settings, About, *What's new*.
 
+## 0.7.1 (2026-12-29)
+
+- The setting "Start when you log in" is now called "Start when the computer starts", and explains when that is. It works the same as before.
+
 ## 0.7.0 (2026-12-24)
 
 - Link Relay is now called Torrent Link Relay. An update keeps your pairing, list and settings. On Windows, the firewall may ask you to allow it once more.
