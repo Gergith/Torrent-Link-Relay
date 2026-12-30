@@ -21,7 +21,7 @@
   "plugins": {
     "updater": {
       "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDUzRjFFNzQ2RkYyQTgxQzgKUldUSWdTci9SdWZ4VXdQVmJTRUZDcG5RbXAwbEZSYXBmQXZVaEZQUFAvaWhzbGNXTXNUQTFYa0sK",
-      "endpoints": ["https://github.com/Gergith/Torrent-Magnet-Link-Transfer/releases/latest/download/latest.json"],
+      "endpoints": ["https://github.com/Gergith/Torrent-Link-Relay/releases/latest/download/latest.json"],
       "requireSignedVersion": true,
       "windows": { "installMode": "passive" }
     }

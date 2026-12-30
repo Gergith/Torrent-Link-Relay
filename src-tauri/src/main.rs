@@ -19,7 +19,7 @@ use tauri::{AppHandle, Emitter, Manager, RunEvent, WebviewUrl, WebviewWindowBuil
 use tauri_plugin_opener::OpenerExt;
 
 const HIDDEN: &str = "--hidden";
-const PROJECT_PAGE: &str = "https://github.com/Gergith/Torrent-Magnet-Link-Transfer";
+const PROJECT_PAGE: &str = "https://github.com/Gergith/Torrent-Link-Relay";
 
 /// Opens links like the core does, but deletes files to the Trash.
 struct Desktop;
