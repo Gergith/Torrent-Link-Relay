@@ -330,7 +330,7 @@ function settings() {
       snap.open_with && system.os !== "macos" && appOptions(),
       !sender && setting("Save .torrent files to", snap.save_folder || "Not saved. Files are only passed to your torrent app.",
         snap.save_folder && button("Don't save", () => call("clear_folder")), button("Choose folder", () => call("pick_folder"))),
-      setting("Start when the computer starts", `${system.autostart ? "On. Opens" : "Off. When on, it opens"} in the background once you log in.`, button(system.autostart ? "Turn off" : "Turn on", () => setAutostart(!system.autostart))),
+      setting("Start when the computer starts", `${system.autostart ? "Currently: On. Opens" : "Currently: Off. When on, it opens"} in the background once you log in.`, button(system.autostart ? "Turn off" : "Turn on", () => setAutostart(!system.autostart))),
       setting("Notifications", system.notifications ? "Shown when links are opened, waiting or failed, unless you're looking at this window." : "Off",
         button(system.notifications ? "Turn off" : "Turn on", async () => { await call("set_notifications", { on: !system.notifications }); refreshSystem(); })),
       setting("Clear opened links", clearText(), clearChoice()),
