@@ -5,6 +5,7 @@ What changed in each version of Torrent Link Relay, called Link Relay up to 0.6.
 ## 0.7.1 (2026-12-29)
 
 - The setting "Start when you log in" is now called "Start when the computer starts", and explains when that is. It works the same as before.
+- Settings that turn on and off now say "Currently: On" or "Currently: Off", and what they do either way.
 
 ## 0.7.0 (2026-12-24)
 

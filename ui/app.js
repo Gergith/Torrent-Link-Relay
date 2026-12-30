@@ -330,8 +330,10 @@ function settings() {
       snap.open_with && system.os !== "macos" && appOptions(),
       !sender && setting("Save .torrent files to", snap.save_folder || "Not saved. Files are only passed to your torrent app.",
         snap.save_folder && button("Don't save", () => call("clear_folder")), button("Choose folder", () => call("pick_folder"))),
-      setting("Start when the computer starts", `${system.autostart ? "Currently: On. Opens" : "Currently: Off. When on, it opens"} in the background once you log in.`, button(system.autostart ? "Turn off" : "Turn on", () => setAutostart(!system.autostart))),
-      setting("Notifications", system.notifications ? "Shown when links are opened, waiting or failed, unless you're looking at this window." : "Off",
+      setting("Start when the computer starts", currently(system.autostart, "Opens in the background once you log in.", "When on, it opens in the background once you log in."), button(system.autostart ? "Turn off" : "Turn on", () => setAutostart(!system.autostart))),
+      setting("Notifications", currently(system.notifications,
+          "Shown when links are opened, waiting or failed, unless you're looking at this window.",
+          "When on, they're shown when links are opened, waiting or failed, unless you're looking at this window."),
         button(system.notifications ? "Turn off" : "Turn on", async () => { await call("set_notifications", { on: !system.notifications }); refreshSystem(); })),
       setting("Clear opened links", clearText(), clearChoice()),
       system.own_size && setting("Window size", "You chose it. It can also follow what's on the page.",
@@ -369,6 +371,10 @@ function clearChoice() {
 }
 
 // Sending new .torrent files from a folder on the client.
+function currently(on, whenOn, whenOff) {
+  return on ? `Currently: On. ${whenOn}` : `Currently: Off. ${whenOff}`;
+}
+
 function watching(setting) {
   const now = snap.intake;
   const change = async (part) => { await call("set_intake", { intake: { ...now, ...part } }); render(); };
@@ -376,9 +382,9 @@ function watching(setting) {
     el("input", { type: "checkbox", checked: now[key], disabled, onchange: (e) => change({ [key]: e.target.checked }) }), label);
   const toggle = button(now.on ? "Turn off" : "Turn on", () => change({ on: !now.on }), "", { "aria-label": `${now.on ? "Turn off" : "Turn on"} sending new .torrent files` });
   return el("section", {},
-    setting("Send new .torrent files by itself", now.on
-      ? "Files that were already in the folder are left alone."
-      : "Watches a folder, such as Downloads, so you don't have to open each file.", toggle),
+    setting("Send new .torrent files by itself", currently(now.on,
+      "Watches the folder below. Files that were already in it are left alone.",
+      "When on, it watches a folder, such as Downloads, so you don't have to open each file."), toggle),
     now.on && setting("Folder to watch", now.folder, button("Choose folder", () => call("pick_intake_folder"))),
     now.on && el("div", { class: "row" }, el("div", { class: "grow" },
       el("h2", {}, "Clean up"),
